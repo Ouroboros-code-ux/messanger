@@ -1,0 +1,24 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environments
+.env
+.venv/
+venv/
+env/
+
+# Local runtime artifacts
+.DS_Store
+*.log
+
+# Model artifacts are usually too large for Git; keep them in cloud storage or Git LFS
+models/
+*.joblib
+*.pkl
+
+# Editor settings
+.vscode/
