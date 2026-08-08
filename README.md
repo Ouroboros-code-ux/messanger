@@ -19,6 +19,15 @@ The backend is organized as a versioned API under `/api/v1`.
 - `GET /api/v1/conversations`
 - `GET /api/v1/conversations/{conversation_id}/messages`
 - `POST /api/v1/conversations/{conversation_id}/messages`
+- `POST /api/v1/messages/security/preview-policy`
+
+## Message security requirement
+
+The backend now includes a message preview policy contract for SMS and chat safety.
+
+If an incoming message contains a risky URL, media signal, or external preview indicator,
+the backend responds with a preview policy that disables thumbnail generation and
+automatic media download. The UI must not fetch thumbnails for untrusted messages.
 
 ## Environment variables
 
@@ -39,7 +48,7 @@ The recommended cloud deployment is:
 
 ## ML model contract
 
-The Random Forest / ML scoring contract is expected to be provided by a teammate.
+The Random Forest / ML scoring contract.
 The backend loads the inference model from `RF_MODEL_PATH` and expects a model adapter interface that returns a `0..100` score.
 
 ## Local development

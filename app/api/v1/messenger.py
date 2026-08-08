@@ -67,3 +67,16 @@ async def send_message(conversation_id: str, payload: MessageCreateRequest):
         return MessageResponse(**result)
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Message send failed: {str(exc)}") from exc
+
+
+@router.post("/messages/security/preview-policy")
+async def preview_policy(payload: MessageCreateRequest):
+    try:
+        policy = service.decide_thumbnail_policy(payload.model_dump())
+        return {
+            "preview_policy": policy,
+            "auto_download_allowed": policy.get("auto_download_enabled", False),
+            "thumbnail_enabled": policy.get("allow_thumbnail", False),
+        }
+    except Exception as exc:
+        raise HTTPException(status_code=500, detail=f"Security policy evaluation failed: {str(exc)}") from exc
